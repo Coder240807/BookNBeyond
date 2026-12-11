@@ -41,4 +41,15 @@ abstract final class AppDimens {
   static const checkRowHeight = 16.0;
   static const checklistBottomGap = 6.0;
   static const signUpFooterHeight = 18.0;
+
+  // OTP
+  static const headerHeight = 57.0;
+  static const otpLength = 6;
+  static const otpBoxSize = 50.0;
+  static const otpBoxGap = 9.0; // 6 * 50 + 5 * 9 = 345
+  static const otpBoxRadius = 71.0;
+  static const otpBoxBorderWidth = 1.0;
+  static const otpSubtitleGap = 24.0;
+  static const otpResendGap = 16.0;
+  static const otpButtonGap = 24.0;
 }

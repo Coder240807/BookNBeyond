@@ -4,7 +4,7 @@ import 'package:travel_app/core/network/api_exception.dart.dart';
 import 'package:travel_app/features/auth/data/auth_model.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
 
-import '../data/auth_repository.dart';
+import '../../data/auth_repository.dart';
 
 part 'signup_event.dart';
 part 'signup_state.dart';
@@ -30,7 +30,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     Emitter<SignUpState> emit,
   ) async {
     if (!state.canSubmit) return;
-    emit(state.copyWith(loading: true, formError: () => null));
+    emit(state.copyWith(loading: true, success: false, formError: () => null));
     try {
       await _repo.register(
         RegisterRequest(email: state.email.trim(), password: state.password),

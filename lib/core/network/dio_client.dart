@@ -18,6 +18,9 @@ abstract final class DioClient {
     AuthEndpoints.register,
     AuthEndpoints.login,
     AuthEndpoints.refresh,
+    AuthEndpoints.verifyOtp,
+    AuthEndpoints.resendOtp,
+    AuthEndpoints.google,
   ];
 
   static BaseOptions _options() => BaseOptions(
@@ -101,7 +104,10 @@ abstract final class DioClient {
         data: {'refreshToken': refreshToken},
       );
       final body = response.data!;
-      final tokens = AuthTokens.fromJson(body['data'] ?? body);
+      final payload = (body['data'] ?? body) as Map<String, dynamic>;
+      final tokens = AuthTokens.fromJson(
+        payload['tokens'] as Map<String, dynamic>,
+      );
       await TokenStorage.save(tokens);
       return tokens.accessToken;
     } on DioException catch (e) {

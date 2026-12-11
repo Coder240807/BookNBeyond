@@ -11,4 +11,7 @@ abstract final class AppColors {
   static const textSecondary = Color(0xFF4E4E4E); // both subtitles
   static const onPrimary = Color(0xFFFFFFFF);
   static const outline = Color(0xFF000000);
+
+  static const otpBox = Color(0xFFFFFFFF);
+  static const otpBorder = Color(0xFFB7B7B7);
 }

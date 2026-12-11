@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
 import 'package:travel_app/core/theme/app_text.dart';
-import 'package:travel_app/features/auth/bloc/login_bloc.dart';
+import 'package:travel_app/features/auth/bloc/login/login_bloc.dart';
 import 'package:travel_app/features/auth/data/auth_repository.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
 import 'package:travel_app/features/auth/view/widgets/auth_text_field.dart';
+import 'package:travel_app/features/auth/view/widgets/google_sign_in_button.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -170,22 +171,7 @@ class _Form extends StatelessWidget {
             ),
           ),
           gap,
-          // TODO: Google sign-in.
-          OutlinedButton(
-            onPressed: () {},
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                  AppAssets.google,
-                  width: AppDimens.googleIconSize,
-                  height: AppDimens.googleIconSize,
-                ),
-                const SizedBox(width: AppDimens.buttonIconGap),
-                const Text('Continue with Google'),
-              ],
-            ),
-          ),
+          const GoogleSignInButton(),
         ],
       ),
     );

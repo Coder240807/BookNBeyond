@@ -5,10 +5,12 @@ import 'package:travel_app/core/theme/app_dimension.dart';
 import 'package:travel_app/core/theme/app_text.dart';
 import 'package:travel_app/core/widgets/back_button.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
+import 'package:travel_app/features/auth/view/otp_page.dart';
+import 'package:travel_app/features/auth/view/widgets/google_sign_in_button.dart';
 
 import '../../../core/theme/app_assets.dart';
 
-import '../bloc/signup_bloc.dart';
+import '../bloc/signup/signup_bloc.dart';
 import '../data/auth_repository.dart';
 import 'widgets/auth_text_field.dart';
 
@@ -30,7 +32,6 @@ class SignUpView extends StatefulWidget {
 }
 
 class _SignUpViewState extends State<SignUpView> {
-  // Visual-only state, so it stays out of the bloc.
   bool _hidePassword = true;
   bool _hideConfirm = true;
 
@@ -53,9 +54,13 @@ class _SignUpViewState extends State<SignUpView> {
         listenWhen: (a, b) =>
             a.success != b.success || a.formError != b.formError,
         listener: (context, state) {
-          final message = state.success
-              ? 'Check your email for the OTP.'
-              : state.formError;
+          if (state.success) {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => OtpPage(email: state.email)),
+            );
+            return;
+          }
+          final message = state.formError;
           if (message != null) {
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(message)));
@@ -109,7 +114,7 @@ class _SignUpViewState extends State<SignUpView> {
                       hint: 'Enter your password',
                       textInputAction: TextInputAction.next,
                       obscureText: _hidePassword,
-                      showError: false, // the checklist covers this
+                      showError: false,
                       onChanged: (v) => bloc.add(SignUpPasswordChanged(v)),
                       suffixIcon: _eye(
                         _hidePassword,
@@ -157,21 +162,7 @@ class _SignUpViewState extends State<SignUpView> {
                       child: Text(state.loading ? 'Signing up...' : 'Sign Up'),
                     ),
                     buttonGap,
-                    OutlinedButton(
-                      onPressed: () {}, // TODO: Google sign-in
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            AppAssets.google,
-                            width: AppDimens.googleIconSize,
-                            height: AppDimens.googleIconSize,
-                          ),
-                          const SizedBox(width: AppDimens.buttonIconGap),
-                          const Text('Continue with Google'),
-                        ],
-                      ),
-                    ),
+                    const GoogleSignInButton(),
                     buttonGap,
                     SizedBox(
                       height: AppDimens.signUpFooterHeight,

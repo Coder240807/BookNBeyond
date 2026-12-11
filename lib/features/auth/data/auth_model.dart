@@ -34,3 +34,24 @@ class AuthTokens {
     refreshToken: json['refreshToken'] as String,
   );
 }
+
+class AuthUser {
+  const AuthUser({required this.onboardingComplete});
+  final bool onboardingComplete;
+
+  factory AuthUser.fromJson(Map<String, dynamic> json) => AuthUser(
+    onboardingComplete: json['onboardingComplete'] as bool? ?? false,
+  );
+}
+
+class VerifyOtpResponse {
+  const VerifyOtpResponse({required this.user, required this.tokens});
+  final AuthUser user;
+  final AuthTokens tokens;
+
+  factory VerifyOtpResponse.fromJson(Map<String, dynamic> json) =>
+      VerifyOtpResponse(
+        user: AuthUser.fromJson(json['user'] as Map<String, dynamic>),
+        tokens: AuthTokens.fromJson(json['tokens'] as Map<String, dynamic>),
+      );
+}

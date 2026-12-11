@@ -40,4 +40,23 @@ abstract final class AppTextStyles {
     height: 18 / 16,
     fontWeight: FontWeight.w500,
   );
+
+  static TextStyle get verifyTitle => GoogleFonts.inter(
+    fontSize: 24,
+    height: 1,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primary,
+  );
+  static TextStyle get verifySubtitle => GoogleFonts.inter(
+    fontSize: 14,
+    height: 1,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textSecondary,
+  );
+  static TextStyle get resend => GoogleFonts.inter(
+    fontSize: 14,
+    height: 1,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primary,
+  );
 }

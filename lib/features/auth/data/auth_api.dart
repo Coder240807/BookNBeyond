@@ -21,6 +21,28 @@ class AuthApi extends BaseRepository {
     AuthTokens.fromJson,
   );
 
+  Future<VerifyOtpResponse> google(String idToken) => _post(
+    AuthEndpoints.google,
+    {'idToken': idToken},
+    VerifyOtpResponse.fromJson,
+  );
+
+  Future<VerifyOtpResponse> verifyOtp(String email, String otp) => _post(
+    AuthEndpoints.verifyOtp,
+    {'email': email, 'otp': otp},
+    VerifyOtpResponse.fromJson,
+  );
+
+  Future<String> resendOtp(String email) => _post(AuthEndpoints.resendOtp, {
+    'email': email,
+  }, (json) => json['message'] as String? ?? '');
+
+  Future<AuthTokens> refresh(String refreshToken) => _post(
+    AuthEndpoints.refresh,
+    {'refreshToken': refreshToken},
+    (json) => AuthTokens.fromJson(json['tokens'] as Map<String, dynamic>),
+  );
+
   Future<T> _post<T>(
     String path,
     Map<String, dynamic> body,
