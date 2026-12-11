@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
 import 'package:travel_app/features/auth/bloc/google_auth_bloc.dart';
+import 'package:travel_app/features/auth/view/home_page.dart';
 
 import '../../../../core/theme/app_assets.dart';
 import '../../data/auth_repository.dart';
@@ -14,14 +15,17 @@ class GoogleSignInButton extends StatelessWidget {
     create: (context) => GoogleAuthCubit(context.read<AuthRepository>()),
     child: BlocConsumer<GoogleAuthCubit, GoogleAuthState>(
       listener: (context, state) {
-        final message = switch (state) {
-          GoogleAuthSuccess() => 'Logged in',
-          GoogleAuthFailure(:final message) => message,
-          _ => null,
-        };
-        if (message != null) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(message)));
+        switch (state) {
+          case GoogleAuthSuccess():
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const HomePage()),
+              (_) => false,
+            );
+          case GoogleAuthFailure(:final message):
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(message)));
+          default:
+            break;
         }
       },
       builder: (context, state) => OutlinedButton(

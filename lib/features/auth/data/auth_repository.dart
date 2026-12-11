@@ -35,12 +35,26 @@ class AuthRepository {
     return res.user.onboardingComplete;
   }
 
+  Future<void> sendResetOtp(String email) => _api.forgotPassword(email);
+
+  Future<String> verifyResetOtp({required String email, required String otp}) =>
+      _api.verifyResetOtp(email, otp);
+
   Future<void> refreshSession() async {
     final token = await TokenStorage.readRefreshToken();
     if (token == null) {
       throw ApiException(success: false, message: 'Session expired.');
     }
     await TokenStorage.save(await _api.refresh(token));
+  }
+
+  Future<bool> resetPassword({
+    required String resetToken,
+    required String newPassword,
+  }) async {
+    final res = await _api.resetPassword(resetToken, newPassword);
+    await TokenStorage.save(res.tokens);
+    return res.user.onboardingComplete;
   }
 
   Future<bool> restoreSession() async {
@@ -62,5 +76,13 @@ class AuthRepository {
   Future<bool> hasSession() async =>
       await TokenStorage.readRefreshToken() != null;
 
-  Future<void> logout() => TokenStorage.clear();
+  Future<void> logout() async {
+    try {
+      final token = await TokenStorage.readRefreshToken();
+      if (token != null) await _api.logout(token);
+    } catch (_) {
+    } finally {
+      await TokenStorage.clear();
+    }
+  }
 }

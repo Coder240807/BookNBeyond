@@ -21,6 +21,7 @@ abstract final class DioClient {
     AuthEndpoints.verifyOtp,
     AuthEndpoints.resendOtp,
     AuthEndpoints.google,
+    AuthEndpoints.logout,
   ];
 
   static BaseOptions _options() => BaseOptions(
@@ -31,10 +32,25 @@ abstract final class DioClient {
     contentType: Headers.jsonContentType,
   );
 
-  static Dio _create() => Dio(_options())
-    ..interceptors.add(
-      InterceptorsWrapper(onRequest: _onRequest, onError: _onError),
-    );
+  static Dio _create() {
+    final client = Dio(_options())
+      ..interceptors.add(
+        InterceptorsWrapper(onRequest: _onRequest, onError: _onError),
+      );
+
+    // Debug only. Prints request and response bodies (including passwords),
+    // so remove it or keep it behind kDebugMode before releasing.
+    if (kDebugMode) {
+      client.interceptors.add(
+        LogInterceptor(
+          requestBody: true,
+          responseBody: true,
+          logPrint: (o) => debugPrint(o.toString()),
+        ),
+      );
+    }
+    return client;
+  }
 
   static Future<void> _onRequest(
     RequestOptions options,

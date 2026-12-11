@@ -40,7 +40,7 @@ class GoogleOAuth {
       final code = params['code'];
       if (code == null) throw _error('Google sign in failed.');
 
-      return _exchangeForIdToken(
+      return await _exchangeForIdToken(
         code: code,
         verifier: verifier,
         clientId: clientId,

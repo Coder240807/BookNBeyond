@@ -37,6 +37,26 @@ class AuthApi extends BaseRepository {
     'email': email,
   }, (json) => json['message'] as String? ?? '');
 
+  Future<void> forgotPassword(String email) =>
+      _post(AuthEndpoints.forgotPassword, {'email': email}, (_) {});
+
+  Future<String> verifyResetOtp(String email, String otp) => _post(
+    AuthEndpoints.verifyResetOtp,
+    {'email': email, 'otp': otp},
+    (json) => json['resetToken'] as String,
+  );
+
+  Future<VerifyOtpResponse> resetPassword(
+    String resetToken,
+    String newPassword,
+  ) => _post(AuthEndpoints.resetPassword, {
+    'resetToken': resetToken,
+    'newPassword': newPassword,
+  }, VerifyOtpResponse.fromJson);
+
+  Future<void> logout(String refreshToken) =>
+      _post(AuthEndpoints.logout, {'refreshToken': refreshToken}, (_) {});
+
   Future<AuthTokens> refresh(String refreshToken) => _post(
     AuthEndpoints.refresh,
     {'refreshToken': refreshToken},

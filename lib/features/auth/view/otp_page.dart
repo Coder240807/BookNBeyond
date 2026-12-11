@@ -10,6 +10,7 @@ import 'package:travel_app/features/auth/bloc/otp/otp_bloc.dart';
 import 'package:travel_app/features/auth/bloc/otp/otp_event.dart';
 import 'package:travel_app/features/auth/bloc/otp/otp_state.dart';
 import 'package:travel_app/features/auth/data/auth_repository.dart';
+import 'package:travel_app/features/auth/view/home_page.dart';
 
 import 'widgets/otp_input.dart';
 
@@ -39,11 +40,10 @@ class _OtpView extends StatelessWidget {
           listenWhen: (p, c) =>
               p.status != c.status && c.status == OtpStatus.success,
           listener: (context, state) {
-            if (state.onboardingComplete) {
-              // TODO: Navigator.pushAndRemoveUntil(... HomePage ...)
-            } else {
-              // TODO: Navigator.pushAndRemoveUntil(... OnboardingPage ...)
-            }
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const HomePage()),
+              (_) => false,
+            );
           },
         ),
         BlocListener<OtpBloc, OtpState>(
@@ -56,37 +56,31 @@ class _OtpView extends StatelessWidget {
         ),
       ],
       child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            children: [
-              // 393 x 57 top bar
-              const SizedBox(
-                height: AppDimens.headerHeight,
-                width: double.infinity,
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: AppDimens.pagePadding,
-                      top: AppDimens.backButtonTop,
-                    ),
-                    child: AppBackButton(),
-                  ),
+        body: Stack(
+          children: [
+            Center(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppDimens.pagePadding,
+                  vertical:
+                      MediaQuery.viewPaddingOf(context).top +
+                      AppDimens.backButtonSize +
+                      AppDimens.backButtonTop,
                 ),
+                child: const _Content(),
               ),
-              Expanded(
-                child: Center(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.pagePadding,
-                      vertical: AppDimens.minVerticalPadding,
-                    ),
-                    child: const _Content(),
-                  ),
+            ),
+
+            const SafeArea(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppDimens.pagePadding,
+                  top: AppDimens.backButtonTop,
                 ),
+                child: AppBackButton(),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -122,13 +116,15 @@ class _Content extends StatelessWidget {
         ),
         const SizedBox(height: AppDimens.otpSubtitleGap),
 
-        // OTP boxes (345 x 50) + inline error
         BlocBuilder<OtpBloc, OtpState>(
           buildWhen: (p, c) =>
-              p.hasError != c.hasError || p.errorMessage != c.errorMessage,
+              p.hasError != c.hasError ||
+              p.errorMessage != c.errorMessage ||
+              p.resendCount != c.resendCount,
           builder: (context, state) => Column(
             children: [
-              OtpInput(
+              OtpFields(
+                key: ValueKey(state.resendCount),
                 hasError: state.hasError,
                 onChanged: (v) => bloc.add(OtpChanged(v)),
               ),

@@ -1,12 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
+import 'package:travel_app/core/network/api_exception.dart.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
 import 'package:travel_app/core/theme/app_text.dart';
 import 'package:travel_app/features/auth/bloc/login/login_bloc.dart';
 import 'package:travel_app/features/auth/data/auth_repository.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
+import 'package:travel_app/features/auth/view/forgot_otp_page.dart';
 import 'package:travel_app/features/auth/view/widgets/auth_text_field.dart';
 import 'package:travel_app/features/auth/view/widgets/google_sign_in_button.dart';
 
@@ -155,7 +157,7 @@ class _Form extends StatelessWidget {
                 ),
                 const Spacer(),
                 GestureDetector(
-                  onTap: () {}, // TODO: forgot password
+                  onTap: () => _openForgotPassword(context, state.email),
                   child: Text('Forgot password ?', style: AppTextStyles.input),
                 ),
               ],
@@ -198,4 +200,33 @@ class _Footer extends StatelessWidget {
       ],
     ),
   );
+}
+
+Future<void> _openForgotPassword(BuildContext context, String email) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context);
+  final repo = context.read<AuthRepository>();
+  final trimmed = email.trim();
+
+  if (AuthValidators.email(trimmed) != null) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('Enter your registered email first.')),
+      );
+    return;
+  }
+
+  try {
+    await repo.sendResetOtp(trimmed);
+    navigator.push(
+      MaterialPageRoute(builder: (_) => ForgotOtpPage(email: trimmed)),
+    );
+  } on ApiException catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(e.message)));
+  } catch (_) {
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Something went wrong. Try again.')),
+    );
+  }
 }
