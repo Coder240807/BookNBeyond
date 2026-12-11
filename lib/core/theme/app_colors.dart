@@ -8,7 +8,7 @@ abstract final class AppColors {
   static const hint = Color(0xFF686464); // label and placeholder
   static const inputText = Color(0xFF000000); // typed text
   static const error = Color(0xFFCB0000);
-  static const textSecondary = Color(0xFF686464); // secondary text
+  static const textSecondary = Color(0xFF4E4E4E); // both subtitles
   static const onPrimary = Color(0xFFFFFFFF);
   static const outline = Color(0xFF000000);
 }

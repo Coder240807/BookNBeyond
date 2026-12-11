@@ -9,11 +9,6 @@ class AuthRepository {
   Future<RegisterResponse> register(RegisterRequest request) =>
       _api.register(request);
 
-  Future<bool> hasSession() async =>
-      await TokenStorage.readRefreshToken() != null;
-
-  Future<void> logout() => TokenStorage.clear();
-
   Future<void> login({
     required String identifier,
     required String password,
@@ -21,4 +16,9 @@ class AuthRepository {
     final tokens = await _api.login(identifier, password);
     await TokenStorage.save(tokens);
   }
+
+  Future<bool> hasSession() async =>
+      await TokenStorage.readRefreshToken() != null;
+
+  Future<void> logout() => TokenStorage.clear();
 }

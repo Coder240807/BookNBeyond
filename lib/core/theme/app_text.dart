@@ -5,12 +5,23 @@ import 'app_colors.dart';
 
 abstract final class AppTextStyles {
   static TextStyle get title => GoogleFonts.inter(
-    fontSize: 28,
-    fontWeight: FontWeight.w700,
+    fontSize: 24,
+    height: 29 / 24,
+    fontWeight: FontWeight.w600,
     color: AppColors.primary,
   );
-  static TextStyle get subtitle =>
-      GoogleFonts.inter(fontSize: 16, color: AppColors.textSecondary);
+  static TextStyle get subtitle => GoogleFonts.inter(
+    fontSize: 16,
+    height: 19 / 16,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textSecondary,
+  );
+  static TextStyle get signUpSubtitle => GoogleFonts.inter(
+    fontSize: 14,
+    height: 17 / 14,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textSecondary,
+  );
   static TextStyle get label =>
       GoogleFonts.inter(fontSize: 12, height: 16 / 12, color: AppColors.hint);
   static TextStyle get hint =>
@@ -23,7 +34,10 @@ abstract final class AppTextStyles {
   static TextStyle get inputError =>
       GoogleFonts.inter(fontSize: 14, height: 16 / 14, color: AppColors.error);
   static TextStyle get error =>
-      GoogleFonts.inter(fontSize: 12, color: AppColors.error);
-  static TextStyle get button =>
-      GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w500);
+      GoogleFonts.inter(fontSize: 12, height: 16 / 12, color: AppColors.error);
+  static TextStyle get button => GoogleFonts.inter(
+    fontSize: 16,
+    height: 18 / 16,
+    fontWeight: FontWeight.w500,
+  );
 }

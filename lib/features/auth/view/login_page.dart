@@ -128,7 +128,7 @@ class _Form extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               icon: SvgPicture.asset(
-                AppAssets.eye,
+                state.obscure ? AppAssets.eyeOff : AppAssets.eye,
                 width: AppDimens.eyeIconSize,
                 height: AppDimens.eyeIconSize,
               ),
@@ -170,7 +170,7 @@ class _Form extends StatelessWidget {
             ),
           ),
           gap,
-
+          // TODO: Google sign-in.
           OutlinedButton(
             onPressed: () {},
             child: Row(
@@ -203,7 +203,7 @@ class _Footer extends StatelessWidget {
       children: [
         Text("Didn't have an account? ", style: AppTextStyles.input),
         GestureDetector(
-          onTap: () {}, // TODO: sign up
+          onTap: () => Navigator.pushNamed(context, '/signup'),
           child: Text(
             'Sign Up',
             style: AppTextStyles.input.copyWith(fontWeight: FontWeight.w700),

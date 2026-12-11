@@ -16,6 +16,7 @@ class AuthTextField extends StatelessWidget {
   final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
+  final bool showError; // false: no message and no reserved line
 
   const AuthTextField({
     super.key,
@@ -30,6 +31,7 @@ class AuthTextField extends StatelessWidget {
     this.suffixIcon,
     this.keyboardType,
     this.textInputAction,
+    this.showError = true,
   });
 
   @override
@@ -51,6 +53,7 @@ class AuthTextField extends StatelessWidget {
               decoration: AppDecorations.field(),
               child: Stack(
                 children: [
+                  // Fills the whole box, so tapping anywhere focuses it.
                   TextField(
                     controller: controller,
                     onChanged: (value) {
@@ -102,23 +105,25 @@ class AuthTextField extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(
-              height: AppDimens.fieldGap,
-              child: error == null
-                  ? null
-                  : Padding(
-                      padding: const EdgeInsets.only(
-                        top: AppDimens.errorGap,
-                        left: side,
-                        right: side,
+            // Reserved, so nothing moves when an error appears.
+            if (showError)
+              SizedBox(
+                height: AppDimens.fieldGap,
+                child: error == null
+                    ? null
+                    : Padding(
+                        padding: const EdgeInsets.only(
+                          top: AppDimens.errorGap,
+                          left: side,
+                          right: side,
+                        ),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(error, style: AppTextStyles.error),
+                        ),
                       ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(error, style: AppTextStyles.error),
-                      ),
-                    ),
-            ),
+              ),
           ],
         );
       },
