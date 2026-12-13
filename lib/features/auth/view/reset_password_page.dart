@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:travel_app/app/app_routes.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
-import 'package:travel_app/core/theme/app_decoration.dart'; // adjust to your file name
+import 'package:travel_app/core/theme/app_decoration.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
 import 'package:travel_app/core/theme/app_text.dart';
 import 'package:travel_app/core/widgets/back_button.dart';
@@ -65,10 +66,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
             a.success != b.success || a.formError != b.formError,
         listener: (context, state) {
           if (state.success) {
-            Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (_) => const HomePage()),
-              (_) => false,
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Password updated. Please log in.')),
             );
+            Navigator.of(context)
+                .pushNamedAndRemoveUntil(AppRoutes.login, (_) => false);
             return;
           }
           final message = state.formError;
