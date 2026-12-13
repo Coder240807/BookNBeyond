@@ -15,10 +15,11 @@ class AuthApi extends BaseRepository {
     RegisterResponse.fromJson,
   );
 
-  Future<AuthTokens> login(String email, String password) => _post(
+  // Changed: returns the user and tokens (data.user and data.tokens).
+  Future<AuthSession> login(String email, String password) => _post(
     AuthEndpoints.login,
     {'email': email, 'password': password},
-    AuthTokens.fromJson,
+    AuthSession.fromJson,
   );
 
   Future<VerifyOtpResponse> google(String idToken) => _post(

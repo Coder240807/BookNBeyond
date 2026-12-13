@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+import 'package:travel_app/app/app_routes.dart';
+
+import 'package:travel_app/core/theme/app_theme.dart';
+import 'package:travel_app/features/auth/view/home_page.dart';
+import 'package:travel_app/features/auth/view/login_page.dart';
+import 'package:travel_app/features/auth/view/signup_page.dart';
+import 'package:travel_app/features/auth/view/splash_page.dart';
+
+import '../core/network/dio_client.dart';
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    navigatorKey: navigatorKey,
+    theme: AppTheme.light,
+    home: const SplashPage(),
+    routes: {
+      AppRoutes.login: (_) => const LoginPage(),
+      AppRoutes.signup: (_) => const SignUpPage(),
+      AppRoutes.home: (_) => const HomePage(),
+    },
+  );
+}

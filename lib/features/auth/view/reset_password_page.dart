@@ -177,7 +177,6 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
   }
 }
 
-/// Matches the field look, but the email can't be edited on this screen.
 class _ReadOnlyEmail extends StatelessWidget {
   const _ReadOnlyEmail({required this.email});
 
@@ -185,14 +184,14 @@ class _ReadOnlyEmail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: AppDimens.fieldHeight,
+    constraints: const BoxConstraints(minHeight: AppDimens.fieldHeight),
     padding: const EdgeInsets.symmetric(
       horizontal: AppDimens.fieldPadding,
       vertical: AppDimens.fieldVerticalPadding,
     ),
     decoration: AppDecorations.field(),
     child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Email', style: AppTextStyles.label),

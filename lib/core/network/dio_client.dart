@@ -38,8 +38,6 @@ abstract final class DioClient {
         InterceptorsWrapper(onRequest: _onRequest, onError: _onError),
       );
 
-    // Debug only. Prints request and response bodies (including passwords),
-    // so remove it or keep it behind kDebugMode before releasing.
     if (kDebugMode) {
       client.interceptors.add(
         LogInterceptor(

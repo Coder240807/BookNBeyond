@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
+import 'package:travel_app/app/app_routes.dart';
 import 'package:travel_app/core/network/api_exception.dart.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
@@ -31,12 +32,15 @@ class LoginView extends StatelessWidget {
       body: BlocListener<LoginBloc, LoginState>(
         listenWhen: (a, b) => a.status != b.status,
         listener: (context, state) {
-          final message = state.status == LoginStatus.success
-              ? 'Logged in'
-              : state.formError;
-          if (message != null) {
+          if (state.status == LoginStatus.success) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.home,
+              (_) => false,
+            );
+          } else if (state.formError != null) {
             ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(message)));
+                .showSnackBar(SnackBar(content: Text(state.formError!)));
           }
         },
         child: LayoutBuilder(

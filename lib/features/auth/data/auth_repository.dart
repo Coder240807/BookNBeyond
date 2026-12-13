@@ -13,12 +13,13 @@ class AuthRepository {
   Future<RegisterResponse> register(RegisterRequest request) =>
       _api.register(request);
 
-  Future<void> login({
+  Future<AuthSession> login({
     required String identifier,
     required String password,
   }) async {
-    final tokens = await _api.login(identifier, password);
-    await TokenStorage.save(tokens);
+    final session = await _api.login(identifier, password);
+    await TokenStorage.save(session.tokens);
+    return session;
   }
 
   Future<bool> verifyOtp({required String email, required String otp}) async {

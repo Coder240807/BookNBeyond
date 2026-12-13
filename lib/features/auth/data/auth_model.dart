@@ -29,18 +29,48 @@ class AuthTokens {
   final String accessToken;
   final String refreshToken;
 
-  factory AuthTokens.fromJson(Map<String, dynamic> json) => AuthTokens(
-    accessToken: json['accessToken'] as String,
-    refreshToken: json['refreshToken'] as String,
-  );
+  factory AuthTokens.fromJson(Map<String, dynamic> json) {
+    final t = (json['tokens'] ?? json) as Map<String, dynamic>;
+    return AuthTokens(
+      accessToken: t['accessToken'] as String,
+      refreshToken: t['refreshToken'] as String,
+    );
+  }
 }
 
 class AuthUser {
-  const AuthUser({required this.onboardingComplete});
-  final bool onboardingComplete;
+  const AuthUser({
+    required this.id,
+    required this.email,
+    required this.isVerified,
+    required this.onboardingComplete,
+    required this.roles,
+    this.lastActiveRole,
+  });
+
+  final String id, email;
+  final bool isVerified, onboardingComplete;
+  final List<String> roles;
+  final String? lastActiveRole;
 
   factory AuthUser.fromJson(Map<String, dynamic> json) => AuthUser(
+    id: json['id'] as String,
+    email: json['email'] as String,
+    isVerified: json['isVerified'] as bool? ?? false,
     onboardingComplete: json['onboardingComplete'] as bool? ?? false,
+    roles: List<String>.from(json['roles'] as List? ?? const []),
+    lastActiveRole: json['lastActiveRole'] as String?,
+  );
+}
+
+class AuthSession {
+  const AuthSession({required this.user, required this.tokens});
+  final AuthUser user;
+  final AuthTokens tokens;
+
+  factory AuthSession.fromJson(Map<String, dynamic> json) => AuthSession(
+    user: AuthUser.fromJson(json['user'] as Map<String, dynamic>),
+    tokens: AuthTokens.fromJson(json),
   );
 }
 

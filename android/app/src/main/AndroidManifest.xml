@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="travel_app"
+        android:label="BookNBeyond"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -11,7 +11,7 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="com.googleusercontent.apps.524871882041-o12inil3g8v19lqmovkdpcs72daflobu" />
+        <data android:scheme="com.googleusercontent.apps.524871882041-gna3t6rpnkt8ht6990qb5nivbrncbp66" />
         </intent-filter>
         </activity>
         <activity
