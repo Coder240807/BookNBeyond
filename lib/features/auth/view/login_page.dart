@@ -1,7 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:flutter/material.dart';
 import 'package:travel_app/app/app_routes.dart';
+
 import 'package:travel_app/core/network/api_exception.dart.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
@@ -33,11 +35,7 @@ class LoginView extends StatelessWidget {
         listenWhen: (a, b) => a.status != b.status,
         listener: (context, state) {
           if (state.status == LoginStatus.success) {
-            Navigator.pushNamedAndRemoveUntil(
-              context,
-              AppRoutes.home,
-              (_) => false,
-            );
+            context.goAfterLogin();
           } else if (state.formError != null) {
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(state.formError!)));
@@ -146,19 +144,6 @@ class _Form extends StatelessWidget {
             height: AppDimens.rowHeight,
             child: Row(
               children: [
-                SizedBox.square(
-                  dimension: AppDimens.checkboxSize,
-                  child: Checkbox(
-                    value: state.remember,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    onChanged: (_) => bloc.add(RememberMeToggled()),
-                  ),
-                ),
-                SizedBox(width: 8),
-                GestureDetector(
-                  onTap: () => bloc.add(RememberMeToggled()),
-                  child: Text('Remember me', style: AppTextStyles.input),
-                ),
                 const Spacer(),
                 GestureDetector(
                   onTap: () => _openForgotPassword(context, state.email),

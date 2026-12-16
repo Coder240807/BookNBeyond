@@ -6,6 +6,8 @@ import 'package:travel_app/features/auth/view/home_page.dart';
 import 'package:travel_app/features/auth/view/login_page.dart';
 import 'package:travel_app/features/auth/view/signup_page.dart';
 import 'package:travel_app/features/auth/view/splash_page.dart';
+import 'package:travel_app/features/onboarding/view/select_role_page.dart';
+import 'package:travel_app/features/onboarding/view/traveller_page.dart';
 
 import '../core/network/dio_client.dart';
 
@@ -21,6 +23,8 @@ class App extends StatelessWidget {
     routes: {
       AppRoutes.login: (_) => const LoginPage(),
       AppRoutes.signup: (_) => const SignUpPage(),
+      AppRoutes.selectRole: (_) => const SelectRolePage(),
+      AppRoutes.travellerSetup: (_) => const TravellerSetupPage(),
       AppRoutes.home: (_) => const HomePage(),
     },
   );

@@ -7,7 +7,6 @@ final class LoginState extends Equatable {
     this.email = '',
     this.password = '',
     this.obscure = true,
-    this.remember = false,
     this.status = LoginStatus.initial,
     this.emailError,
     this.passwordError,
@@ -15,7 +14,7 @@ final class LoginState extends Equatable {
   });
 
   final String email, password;
-  final bool obscure, remember;
+  final bool obscure;
   final LoginStatus status;
   final String? emailError, passwordError, formError;
 
@@ -28,7 +27,6 @@ final class LoginState extends Equatable {
     String? email,
     String? password,
     bool? obscure,
-    bool? remember,
     LoginStatus? status,
     String? emailError,
     String? passwordError,
@@ -37,7 +35,6 @@ final class LoginState extends Equatable {
     email: email ?? this.email,
     password: password ?? this.password,
     obscure: obscure ?? this.obscure,
-    remember: remember ?? this.remember,
     status: status ?? this.status,
     emailError: emailError,
     passwordError: passwordError,
@@ -49,7 +46,6 @@ final class LoginState extends Equatable {
     email,
     password,
     obscure,
-    remember,
     status,
     emailError,
     passwordError,

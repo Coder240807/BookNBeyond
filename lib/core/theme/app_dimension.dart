@@ -15,7 +15,7 @@ abstract final class AppDimens {
   static const fieldLineHeight = 16.0;
   static const fieldLabelGap = 4.0;
   static const fieldRadius = 14.0;
-  static const errorGap = 4.0;
+  static const errorGap = 8.0;
   static const errorBorderWidth = 1.0;
 
   // Form and buttons
@@ -46,10 +46,18 @@ abstract final class AppDimens {
   static const headerHeight = 57.0;
   static const otpLength = 6;
   static const otpBoxSize = 50.0;
-  static const otpBoxGap = 9.0; // 6 * 50 + 5 * 9 = 345
+  static const otpBoxGap = 9.0;
   static const otpBoxRadius = 71.0;
   static const otpBoxBorderWidth = 1.0;
   static const otpSubtitleGap = 24.0;
   static const otpResendGap = 16.0;
   static const otpButtonGap = 24.0;
+
+  static const roleCardHeight = 74.0;
+  static const roleCardGap = 18.0;
+  static const roleSectionGap = 24.0;
+  static const radioSize = 16.0;
+  static const selectRoleTopGap = 131.0 - (backButtonSize - 30.0);
+
+  static const setupFieldGap = 18.0;
 }

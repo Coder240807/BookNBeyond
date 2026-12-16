@@ -22,17 +22,13 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     on<PasswordVisibilityToggled>(
       (e, emit) => emit(_keepErrors(obscure: !state.obscure)),
     );
-    on<RememberMeToggled>(
-      (e, emit) => emit(_keepErrors(remember: !state.remember)),
-    );
     on<LoginSubmitted>(_onSubmitted);
   }
 
   final AuthRepository _repo;
 
-  LoginState _keepErrors({bool? obscure, bool? remember}) => state.copyWith(
+  LoginState _keepErrors({bool? obscure}) => state.copyWith(
     obscure: obscure,
-    remember: remember,
     emailError: state.emailError,
     passwordError: state.passwordError,
     formError: state.formError,

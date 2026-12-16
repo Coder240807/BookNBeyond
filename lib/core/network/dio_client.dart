@@ -38,15 +38,6 @@ abstract final class DioClient {
         InterceptorsWrapper(onRequest: _onRequest, onError: _onError),
       );
 
-    if (kDebugMode) {
-      client.interceptors.add(
-        LogInterceptor(
-          requestBody: true,
-          responseBody: true,
-          logPrint: (o) => debugPrint(o.toString()),
-        ),
-      );
-    }
     return client;
   }
 

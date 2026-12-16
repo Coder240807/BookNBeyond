@@ -14,6 +14,4 @@ final class PasswordChanged extends LoginEvent {
 
 final class PasswordVisibilityToggled extends LoginEvent {}
 
-final class RememberMeToggled extends LoginEvent {}
-
 final class LoginSubmitted extends LoginEvent {}

@@ -16,7 +16,7 @@ class OtpState extends Equatable {
   final String otp;
   final OtpStatus status;
   final String? errorMessage;
-  final int resendCount; // lets the UI react to every resend, even back to back
+  final int resendCount;
   final bool onboardingComplete;
   bool get isComplete => otp.length == length;
   bool get isSubmitting => status == OtpStatus.submitting;
@@ -25,7 +25,7 @@ class OtpState extends Equatable {
   OtpState copyWith({
     String? otp,
     OtpStatus? status,
-    String? errorMessage, // reset to null unless passed
+    String? errorMessage,
     int? resendCount,
     bool? onboardingComplete,
   }) {

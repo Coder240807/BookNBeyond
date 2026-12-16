@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:travel_app/app/app_routes.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_colors.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
@@ -39,12 +40,8 @@ class _OtpView extends StatelessWidget {
         BlocListener<OtpBloc, OtpState>(
           listenWhen: (p, c) =>
               p.status != c.status && c.status == OtpStatus.success,
-          listener: (context, state) {
-            Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (_) => const HomePage()),
-              (_) => false,
-            );
-          },
+          listener: (context, state) =>
+              context.goAfterAuth(onboardingComplete: state.onboardingComplete),
         ),
         BlocListener<OtpBloc, OtpState>(
           listenWhen: (p, c) => p.resendCount != c.resendCount,

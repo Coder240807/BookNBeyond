@@ -14,4 +14,7 @@ abstract final class AppColors {
 
   static const otpBox = Color(0xFFFFFFFF);
   static const otpBorder = Color(0xFFB7B7B7);
+
+  static const card = Color(0xFFFFFFFF);
+  static const requiredStar = Color(0xFFD31E18);
 }

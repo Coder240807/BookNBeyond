@@ -48,4 +48,19 @@ class AuthValidators {
     if (v.length > 255) return 'Email must be at most 255 characters.';
     return _email.hasMatch(v) ? null : 'Enter a valid email address.';
   }
+
+  static final _name = RegExp(r"^[A-Za-z][A-Za-z .'\-]{1,59}$");
+  static final _phone = RegExp(r'^(\+\d{1,3}[- ]?)?\d{10}$');
+
+  static String? fullName(String? value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return 'Full name is required.';
+    return _name.hasMatch(v) ? null : 'Enter a valid name.';
+  }
+
+  static String? phone(String? value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return null;
+    return _phone.hasMatch(v) ? null : 'Invalid phone number!';
+  }
 }

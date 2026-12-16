@@ -17,7 +17,6 @@ class ResetPasswordState extends Equatable {
   final bool onboardingComplete;
   final String? formError;
 
-  // The four rules shown in the design.
   bool get rulesMet =>
       AuthValidators.hasMinLength(password) &&
       AuthValidators.hasSymbol(password) &&

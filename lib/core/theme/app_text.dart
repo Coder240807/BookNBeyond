@@ -59,4 +59,25 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w600,
     color: AppColors.primary,
   );
+
+  static TextStyle get roleTitle => GoogleFonts.inter(
+    fontSize: 16,
+    height: 19 / 16,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primary,
+  );
+  static TextStyle get roleDescription => GoogleFonts.inter(
+    fontSize: 12,
+    height: 16 / 12,
+    color: AppColors.textSecondary,
+  );
+
+  static TextStyle get fieldText => GoogleFonts.inter(
+    fontSize: 14,
+    height: 16 / 14,
+    fontWeight: FontWeight.w500,
+    color: AppColors.inputText,
+  );
+  static TextStyle get fieldTextError =>
+      fieldText.copyWith(color: AppColors.error);
 }
