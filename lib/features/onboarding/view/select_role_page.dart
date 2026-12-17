@@ -8,7 +8,7 @@ import 'package:travel_app/core/theme/app_decoration.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
 import 'package:travel_app/core/theme/app_text.dart';
 import 'package:travel_app/core/widgets/back_button.dart';
-import 'package:travel_app/features/onboarding/bloc/select_role/select_role.dart';
+import 'package:travel_app/features/onboarding/cubit/select_role/select_role.dart';
 
 class SelectRolePage extends StatelessWidget {
   const SelectRolePage({super.key});

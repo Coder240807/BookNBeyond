@@ -4,6 +4,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 abstract final class AppTextStyles {
+  static TextStyle get splashTitle =>
+      GoogleFonts.itim(fontSize: 32, height: 38 / 32, color: AppColors.primary);
+
   static TextStyle get title => GoogleFonts.inter(
     fontSize: 24,
     height: 29 / 24,

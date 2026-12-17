@@ -9,7 +9,7 @@ import 'package:travel_app/core/theme/app_text.dart';
 import 'package:travel_app/core/widgets/back_button.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
 import 'package:travel_app/features/auth/view/widgets/auth_text_field.dart';
-import 'package:travel_app/features/onboarding/bloc/traveller/traveller.dart';
+import 'package:travel_app/features/onboarding/cubit/traveller/traveller.dart';
 
 import 'package:travel_app/features/onboarding/data/onboarding_repository.dart';
 
@@ -39,7 +39,7 @@ class _View extends StatelessWidget {
             if (state.success) {
               Navigator.pushNamedAndRemoveUntil(
                 context,
-                AppRoutes.home,
+                AppRoutes.onboardingCompleted,
                 (_) => false,
               );
             } else if (state.error != null) {
@@ -67,7 +67,6 @@ class _View extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppDimens.logoGap),
-                // Two lines of 29 = 58
                 Text(
                   'Setup your account as\nTraveller',
                   textAlign: TextAlign.center,

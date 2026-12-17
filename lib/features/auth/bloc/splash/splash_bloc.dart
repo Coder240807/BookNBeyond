@@ -1,20 +1,28 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:travel_app/app/app_routes.dart';
 
+import 'package:travel_app/core/utils/token_claims.dart';
 import 'package:travel_app/features/auth/data/auth_repository.dart';
 
-/// State is the route to open: null while checking.
 class SplashCubit extends Cubit<String?> {
   SplashCubit(this._repo) : super(null);
   final AuthRepository _repo;
 
+  static const _minimumDuration = Duration(milliseconds: 1500);
+
   Future<void> check() async {
+    final minimum = Future<void>.delayed(_minimumDuration);
+    var route = AppRoutes.login;
+
     try {
-      // Refreshes the tokens, and clears them if the session is dead.
-      if (await _repo.restoreSession()) return emit(AppRoutes.home);
-    } catch (_) {
-      // No connection or server error: fall through to login.
-    }
-    emit(AppRoutes.login);
+      if (await _repo.restoreSession()) {
+        route = AppRoutes.afterAuth(
+          onboardingComplete: await TokenClaims.onboardingComplete(),
+        );
+      }
+    } catch (_) {}
+
+    await minimum;
+    if (!isClosed) emit(route);
   }
 }

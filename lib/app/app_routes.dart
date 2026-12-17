@@ -8,6 +8,7 @@ abstract final class AppRoutes {
   static const travellerSetup = '/traveller-setup';
   static const vendorOnboarding = '/vendor-onboarding';
   static const home = '/home';
+  static const onboardingCompleted = '/onboarding-completed';
 
   static String afterAuth({required bool onboardingComplete}) =>
       onboardingComplete ? home : selectRole;

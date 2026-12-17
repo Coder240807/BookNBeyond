@@ -17,4 +17,6 @@ abstract final class AppColors {
 
   static const card = Color(0xFFFFFFFF);
   static const requiredStar = Color(0xFFD31E18);
+
+  static const brandAccent = Color(0xFFFF3300);
 }

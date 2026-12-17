@@ -6,6 +6,7 @@ import 'package:travel_app/features/auth/view/home_page.dart';
 import 'package:travel_app/features/auth/view/login_page.dart';
 import 'package:travel_app/features/auth/view/signup_page.dart';
 import 'package:travel_app/features/auth/view/splash_page.dart';
+import 'package:travel_app/features/onboarding/view/onboarding_complete_page.dart';
 import 'package:travel_app/features/onboarding/view/select_role_page.dart';
 import 'package:travel_app/features/onboarding/view/traveller_page.dart';
 
@@ -20,11 +21,17 @@ class App extends StatelessWidget {
     navigatorKey: navigatorKey,
     theme: AppTheme.light,
     home: const SplashPage(),
+
     routes: {
       AppRoutes.login: (_) => const LoginPage(),
       AppRoutes.signup: (_) => const SignUpPage(),
       AppRoutes.selectRole: (_) => const SelectRolePage(),
       AppRoutes.travellerSetup: (_) => const TravellerSetupPage(),
+      AppRoutes.onboardingCompleted: (context) => OnboardingCompletedPage(
+        onDone: () =>
+            Navigator.of(context)
+                .pushNamedAndRemoveUntil(AppRoutes.home, (route) => false),
+      ),
       AppRoutes.home: (_) => const HomePage(),
     },
   );
