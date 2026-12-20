@@ -9,6 +9,7 @@ import 'package:travel_app/features/auth/view/splash_page.dart';
 import 'package:travel_app/features/onboarding/view/onboarding_complete_page.dart';
 import 'package:travel_app/features/onboarding/view/select_role_page.dart';
 import 'package:travel_app/features/onboarding/view/traveller_page.dart';
+import 'package:travel_app/features/onboarding/view/vendor_service_page.dart';
 
 import '../core/network/dio_client.dart';
 
@@ -21,7 +22,6 @@ class App extends StatelessWidget {
     navigatorKey: navigatorKey,
     theme: AppTheme.light,
     home: const SplashPage(),
-
     routes: {
       AppRoutes.login: (_) => const LoginPage(),
       AppRoutes.signup: (_) => const SignUpPage(),

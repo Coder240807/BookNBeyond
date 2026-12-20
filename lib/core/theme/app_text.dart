@@ -83,4 +83,10 @@ abstract final class AppTextStyles {
   );
   static TextStyle get fieldTextError =>
       fieldText.copyWith(color: AppColors.error);
+
+  static TextStyle get subtitleRegular => GoogleFonts.inter(
+    fontSize: 16,
+    height: 19 / 16,
+    color: AppColors.textSecondary,
+  );
 }

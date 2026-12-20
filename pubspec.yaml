@@ -73,7 +73,8 @@ flutter:
   #   - images/a_dot_ham.jpeg
   assets:
     - .env
-    - assets/
+    - assets/images/
+    - assets/images/vendor/
     - assets/icons/
     - assets/vectors/
 

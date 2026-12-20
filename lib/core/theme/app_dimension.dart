@@ -60,4 +60,14 @@ abstract final class AppDimens {
   static const selectRoleTopGap = 131.0 - (backButtonSize - 30.0);
 
   static const setupFieldGap = 18.0;
+
+  static const vendorBackGap = 52.0; // measured from your screenshot
+  static const vendorHeaderGap = 13.0;
+  static const vendorSectionGap = 40.0;
+  static const vendorButtonGap = 8.0;
+  static const vendorButtonWidth = 300.0;
+  static const vendorArrowSize = 46.0;
+  static const vendorArrowLeft = 3.5;
+  static const vendorArrowTop = 4.0;
+  static const vendorArrowIconSize = 20.0;
 }
