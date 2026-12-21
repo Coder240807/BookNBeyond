@@ -15,7 +15,6 @@ class AuthApi extends BaseRepository {
     RegisterResponse.fromJson,
   );
 
-  // Changed: returns the user and tokens (data.user and data.tokens).
   Future<AuthSession> login(String email, String password) => _post(
     AuthEndpoints.login,
     {'email': email, 'password': password},

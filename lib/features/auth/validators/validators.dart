@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 class AuthValidators {
   AuthValidators._();
 
@@ -13,7 +15,12 @@ class AuthValidators {
     r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$",
   );
 
-  // Used by the checklist and by password().
+  static String? Function(String?) required(String label) => (value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return '$label is required.';
+    return null;
+  };
+
   static bool hasMinLength(String v) => v.length >= minPasswordLength;
   static bool hasSymbol(String v) => _symbol.hasMatch(v);
   static bool hasUppercase(String v) => _uppercase.hasMatch(v);

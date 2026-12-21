@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:travel_app/app/app_routes.dart';
 
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_colors.dart';
@@ -10,6 +9,7 @@ import 'package:travel_app/core/theme/app_text.dart';
 import 'package:travel_app/core/widgets/back_button.dart';
 import 'package:travel_app/features/onboarding/cubit/vendor/vendor.dart';
 import 'package:travel_app/features/onboarding/view/widgets/vendor_card.dart';
+import 'package:travel_app/features/onboarding/view/widgets/vendor_pages.dart';
 
 class VendorServicePage extends StatelessWidget {
   const VendorServicePage({super.key});
@@ -45,6 +45,7 @@ class _View extends StatelessWidget {
               VendorCardCarousel(
                 onChanged: (item) =>
                     context.read<VendorServiceCubit>().select(item.type),
+                onCardTap: (item) => openVendorDetailsPage(context, item.type),
               ),
               const SizedBox(height: AppDimens.vendorButtonGap),
               const _ContinueButton(),
@@ -98,12 +99,7 @@ class _ContinueButton extends StatelessWidget {
         child: InkWell(
           onTap: () {
             final type = context.read<VendorServiceCubit>().state;
-            Navigator.pushNamed(
-              context,
-              type == VendorCardType.transportation
-                  ? AppRoutes.vendorTransportation
-                  : AppRoutes.vendorAccommodation,
-            );
+            openVendorDetailsPage(context, type);
           },
           child: Stack(
             alignment: Alignment.center,

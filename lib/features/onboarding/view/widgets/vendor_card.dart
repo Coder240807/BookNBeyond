@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-enum VendorCardType { transportation, toursAndTravel }
+enum VendorCardType { transportation, toursAndTravel, agency }
 
 class VendorCardItem {
   const VendorCardItem({
@@ -34,12 +34,13 @@ class VendorCardCarousel extends StatefulWidget {
     VendorCardItem(
       type: VendorCardType.toursAndTravel,
       assetPath: 'assets/images/vendor/Tours.png',
-      label: 'Tours & Travel',
+      label: 'Accommodation',
     ),
+
     VendorCardItem(
-      type: VendorCardType.transportation,
+      type: VendorCardType.agency,
       assetPath: 'assets/images/vendor/Transportation Card.png',
-      label: 'Transportation',
+      label: 'Tour & Travel Agency',
     ),
   ];
 
@@ -190,11 +191,9 @@ class _VendorCardCarouselState extends State<VendorCardCarousel>
           builder: (context, constraints) {
             final centerX = constraints.maxWidth / 2;
 
-            // Stretch center card to full available height, keeping proportional width.
             final centerHeight = constraints.maxHeight;
             final centerWidth = centerHeight * _centerAspect;
 
-            // Scale side cards in equal proportion to the center card.
             final sideHeight = centerHeight * _sideHeightRatio;
             final sideWidth = centerWidth * _sideWidthRatio;
             final sideTopOffset = centerHeight * _sideTopOffsetRatio;

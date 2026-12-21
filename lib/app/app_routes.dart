@@ -11,6 +11,7 @@ abstract final class AppRoutes {
   static const onboardingCompleted = '/onboarding-completed';
   static const vendorTransportation = '/vendor-transportation';
   static const vendorAccommodation = '/vendor-accommodation';
+  static const vendorAgency = '/vendor-agency';
 
   static String afterAuth({required bool onboardingComplete}) =>
       onboardingComplete ? home : selectRole;
@@ -25,9 +26,10 @@ extension AuthNavigation on BuildContext {
       );
 
   Future<void> goAfterLogin() async {
-    final navigator = Navigator.of(this);
     final done = await TokenClaims.onboardingComplete();
-    navigator.pushNamedAndRemoveUntil(
+    if (!mounted) return;
+    Navigator.pushNamedAndRemoveUntil(
+      this,
       AppRoutes.afterAuth(onboardingComplete: done),
       (_) => false,
     );
