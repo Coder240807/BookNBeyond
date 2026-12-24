@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:travel_app/app/app_routes.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
 import 'package:travel_app/core/theme/app_text.dart';
@@ -8,6 +9,8 @@ import 'package:travel_app/core/widgets/back_button.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
 import 'package:travel_app/features/auth/view/widgets/auth_text_field.dart';
 import 'package:travel_app/features/onboarding/cubit/vendor/vendor_details.dart';
+import 'package:travel_app/features/onboarding/data/onboarding_models.dart';
+import 'package:travel_app/features/onboarding/data/onboarding_repository.dart';
 import 'package:travel_app/features/onboarding/view/widgets/select_field.dart';
 
 class VendorDetailsPage extends StatelessWidget {
@@ -17,7 +20,7 @@ class VendorDetailsPage extends StatelessWidget {
     required this.primaryLabel,
     required this.primaryHint,
     required this.primaryValidator,
-    required this.onContinue,
+    required this.toRequest,
     this.options,
   });
 
@@ -25,13 +28,17 @@ class VendorDetailsPage extends StatelessWidget {
   final String primaryLabel;
   final String primaryHint;
   final String? Function(String?) primaryValidator;
-  final void Function(BuildContext context, VendorDetails details) onContinue;
+  final VendorOnboardingRequest Function(VendorDetails) toRequest;
 
   final List<String>? options;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => VendorDetailsCubit(primaryValidator),
+    create: (context) => VendorDetailsCubit(
+      primaryValidator,
+      context.read<OnboardingRepository>(),
+      toRequest,
+    ),
     child: _View(this),
   );
 }
@@ -47,7 +54,20 @@ class _View extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: BlocBuilder<VendorDetailsCubit, VendorDetailsState>(
+        child: BlocConsumer<VendorDetailsCubit, VendorDetailsState>(
+          listenWhen: (a, b) => a.success != b.success || a.error != b.error,
+          listener: (context, state) {
+            if (state.success) {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                AppRoutes.onboardingCompleted,
+                (_) => false,
+              );
+            } else if (state.error != null) {
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(state.error!)));
+            }
+          },
           builder: (context, state) => SingleChildScrollView(
             padding: const EdgeInsets.symmetric(
               horizontal: AppDimens.pagePadding,
@@ -102,18 +122,18 @@ class _View extends StatelessWidget {
                   onChanged: cubit.phoneChanged,
                 ),
                 AuthTextField(
-                  label: 'Operating City',
-                  hint: 'Enter your operating city',
+                  label: 'City',
+                  hint: 'Enter your city',
                   showError: false,
                   textInputAction: TextInputAction.done,
                   onChanged: cubit.cityChanged,
                 ),
                 const SizedBox(height: AppDimens.roleSectionGap),
                 FilledButton(
-                  onPressed: state.canSubmit
-                      ? () => page.onContinue(context, state.details)
+                  onPressed: state.canSubmit && !state.loading
+                      ? cubit.submit
                       : null,
-                  child: const Text('Continue'),
+                  child: Text(state.loading ? 'Please wait...' : 'Continue'),
                 ),
               ],
             ),

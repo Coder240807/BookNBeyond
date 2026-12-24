@@ -122,8 +122,7 @@ class _Form extends StatelessWidget {
           AuthTextField(
             label: 'Password',
             hint: 'Enter your password',
-            errorText: state.passwordError,
-            validator: AuthValidators.password,
+            showError: false,
             obscureText: state.obscure,
             onChanged: (v) => bloc.add(PasswordChanged(v)),
             suffixIcon: IconButton(
@@ -140,6 +139,7 @@ class _Form extends StatelessWidget {
               onPressed: () => bloc.add(PasswordVisibilityToggled()),
             ),
           ),
+
           SizedBox(
             height: AppDimens.rowHeight,
             child: Row(

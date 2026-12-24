@@ -115,10 +115,8 @@ class _AuthTextFieldState extends State<AuthTextField> {
   Widget build(BuildContext context) {
     const side = AppDimens.fieldPadding;
     const top = AppDimens.fieldVerticalPadding;
-    // Typed text sits under the floating label.
     const inputTop = top + AppDimens.fieldLineHeight + AppDimens.fieldLabelGap;
     const floatingTop = top;
-    // At rest the label is centred vertically in the field.
     const restingTop = (AppDimens.fieldHeight - AppDimens.fieldLineHeight) / 2;
 
     return FormField<String>(
@@ -172,7 +170,6 @@ class _AuthTextFieldState extends State<AuthTextField> {
                       ),
                     ),
                   ),
-                  // Label slides from the centre of the field up to the top.
                   AnimatedPositioned(
                     duration: widget.animationDuration,
                     curve: Curves.easeOutCubic,

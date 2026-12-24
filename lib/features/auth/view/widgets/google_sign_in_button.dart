@@ -16,8 +16,8 @@ class GoogleSignInButton extends StatelessWidget {
     child: BlocConsumer<GoogleAuthCubit, GoogleAuthState>(
       listener: (context, state) {
         switch (state) {
-          case GoogleAuthSuccess(:final onboardingComplete):
-            context.goAfterAuth(onboardingComplete: onboardingComplete);
+          case GoogleAuthSuccess():
+            context.goAfterLogin();
           case GoogleAuthFailure(:final message):
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(message)));

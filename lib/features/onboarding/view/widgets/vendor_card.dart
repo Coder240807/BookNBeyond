@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 enum VendorCardType { transportation, toursAndTravel, agency }
 
@@ -36,10 +35,9 @@ class VendorCardCarousel extends StatefulWidget {
       assetPath: 'assets/images/vendor/Tours.png',
       label: 'Accommodation',
     ),
-
     VendorCardItem(
       type: VendorCardType.agency,
-      assetPath: 'assets/images/vendor/Transportation Card.png',
+      assetPath: 'assets/images/vendor/Agency.png',
       label: 'Tour & Travel Agency',
     ),
   ];
@@ -68,7 +66,7 @@ class _VendorCardCarouselState extends State<VendorCardCarousel>
   late int _lastNotifiedIndex;
   late final AnimationController _snapController;
   Animation<double>? _snapAnimation;
-  final Map<String, Future<ByteData>> _assetFutures = {};
+  bool _precached = false;
 
   @override
   void initState() {
@@ -85,6 +83,17 @@ class _VendorCardCarouselState extends State<VendorCardCarousel>
             _notifyIfChanged();
           }
         });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_precached) {
+      _precached = true;
+      for (final item in widget.items) {
+        precacheImage(AssetImage(item.assetPath), context);
+      }
+    }
   }
 
   @override
@@ -122,35 +131,14 @@ class _VendorCardCarouselState extends State<VendorCardCarousel>
     _snapController.forward(from: 0);
   }
 
-  Future<ByteData> _loadAsset(String path) =>
-      _assetFutures.putIfAbsent(path, () => rootBundle.load(path));
-
   Widget _buildArtwork(VendorCardItem item) {
-    return FutureBuilder<ByteData>(
-      future: _loadAsset(item.assetPath),
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          debugPrint('PNG load failed (${item.assetPath}): ${snapshot.error}');
-          return _FallbackTile(label: item.label, detail: 'Missing PNG');
-        }
-        if (!snapshot.hasData) {
-          return const ColoredBox(color: Color(0xFFF2F4F7));
-        }
-
-        final bytes = snapshot.data!.buffer.asUint8List();
-        return Image.memory(
-          bytes,
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-          frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-            if (wasSynchronouslyLoaded || frame != null) return child;
-            return const ColoredBox(color: Color(0xFFF2F4F7));
-          },
-          errorBuilder: (context, error, stackTrace) {
-            debugPrint('PNG decode failed (${item.assetPath}): $error');
-            return _FallbackTile(label: item.label, detail: 'Invalid PNG');
-          },
-        );
+    return Image.asset(
+      item.assetPath,
+      fit: BoxFit.cover,
+      gaplessPlayback: true,
+      errorBuilder: (context, error, stackTrace) {
+        debugPrint('PNG load failed (${item.assetPath}): $error');
+        return _FallbackTile(label: item.label, detail: 'Missing PNG');
       },
     );
   }
@@ -206,8 +194,9 @@ class _VendorCardCarouselState extends State<VendorCardCarousel>
               clipBehavior: Clip.none,
               alignment: Alignment.topCenter,
               children: [
-                for (final i in indices) ...[
+                for (final i in indices)
                   Builder(
+                    key: ValueKey(i),
                     builder: (context) {
                       final delta = _shortestDelta(
                         i,
@@ -264,7 +253,6 @@ class _VendorCardCarouselState extends State<VendorCardCarousel>
                       );
                     },
                   ),
-                ],
               ],
             );
           },

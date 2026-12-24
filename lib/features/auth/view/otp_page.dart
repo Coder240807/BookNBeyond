@@ -40,8 +40,7 @@ class _OtpView extends StatelessWidget {
         BlocListener<OtpBloc, OtpState>(
           listenWhen: (p, c) =>
               p.status != c.status && c.status == OtpStatus.success,
-          listener: (context, state) =>
-              context.goAfterAuth(onboardingComplete: state.onboardingComplete),
+          listener: (context, state) => context.goAfterLogin(),
         ),
         BlocListener<OtpBloc, OtpState>(
           listenWhen: (p, c) => p.resendCount != c.resendCount,

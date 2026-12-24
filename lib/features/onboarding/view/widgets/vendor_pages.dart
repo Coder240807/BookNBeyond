@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
 import 'package:travel_app/features/onboarding/cubit/vendor/vendor_details.dart';
+import 'package:travel_app/features/onboarding/data/onboarding_models.dart';
 import 'package:travel_app/features/onboarding/view/vendor_details_page.dart';
 import 'package:travel_app/features/onboarding/view/widgets/vendor_card.dart';
 
@@ -16,10 +17,28 @@ void openVendorDetailsPage(BuildContext context, VendorCardType type) {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 }
 
-void _notConnected(BuildContext context, VendorDetails details) =>
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Not connected to the vendor API yet.')),
+VendorOnboardingRequest _transportation(VendorDetails d) =>
+    VendorOnboardingRequest(
+      businessName: d.primary,
+      phone: d.phone,
+      operatingCity: d.city,
+      services: const [VendorService.cab, VendorService.bus],
     );
+
+VendorOnboardingRequest _accommodation(VendorDetails d) =>
+    VendorOnboardingRequest(
+      phone: d.phone,
+      operatingCity: d.city,
+      services: const [VendorService.accommodation],
+      accommodationType: d.primary,
+    );
+
+VendorOnboardingRequest _agency(VendorDetails d) => VendorOnboardingRequest(
+  businessName: d.primary,
+  phone: d.phone,
+  operatingCity: d.city,
+  services: const [VendorService.agency],
+);
 
 class TransportationPage extends StatelessWidget {
   const TransportationPage({super.key});
@@ -30,7 +49,7 @@ class TransportationPage extends StatelessWidget {
     primaryLabel: 'Driver Name',
     primaryHint: 'Enter driver name',
     primaryValidator: AuthValidators.fullName,
-    onContinue: _notConnected,
+    toRequest: _transportation,
   );
 }
 
@@ -44,7 +63,7 @@ class AccommodationPage extends StatelessWidget {
     primaryHint: 'Select accommodation type',
     primaryValidator: AuthValidators.required('Accommodation type'),
     options: accommodationTypes,
-    onContinue: _notConnected,
+    toRequest: _accommodation,
   );
 }
 
@@ -57,6 +76,6 @@ class AgencyPage extends StatelessWidget {
     primaryLabel: 'Agency Name',
     primaryHint: 'Enter agency name',
     primaryValidator: AuthValidators.required('Agency name'),
-    onContinue: _notConnected,
+    toRequest: _agency,
   );
 }

@@ -31,23 +31,24 @@ enum VendorService {
 }
 
 class VendorOnboardingRequest {
-  VendorOnboardingRequest({
-    required this.businessName,
-    required this.phone,
-    required this.operatingCity,
-    required this.services,
+  const VendorOnboardingRequest({
+    this.businessName,
+    this.phone,
+    this.operatingCity,
+    this.services = const [],
     this.accommodationType,
-  }) : assert(services.isNotEmpty, 'Select at least one service');
+  });
 
-  final String businessName, phone, operatingCity;
+  final String? businessName, phone, operatingCity, accommodationType;
   final List<VendorService> services;
-  final String? accommodationType;
 
   Map<String, dynamic> toJson() => {
-    'businessName': businessName.trim(),
-    'phone': phone.trim(),
-    'operatingCity': operatingCity.trim(),
-    'services': [for (final s in services) s.apiValue],
-    ..._clean({'accommodationType': accommodationType}),
+    ..._clean({
+      'businessName': businessName,
+      'phone': phone,
+      'operatingCity': operatingCity,
+      'accommodationType': accommodationType,
+    }),
+    if (services.isNotEmpty) 'services': [for (final s in services) s.apiValue],
   };
 }

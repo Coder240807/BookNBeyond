@@ -9,14 +9,13 @@ final class LoginState extends Equatable {
     this.obscure = true,
     this.status = LoginStatus.initial,
     this.emailError,
-    this.passwordError,
     this.formError,
   });
 
   final String email, password;
   final bool obscure;
   final LoginStatus status;
-  final String? emailError, passwordError, formError;
+  final String? emailError, formError;
 
   bool get canSubmit =>
       AuthValidators.email(email) == null &&
@@ -29,7 +28,6 @@ final class LoginState extends Equatable {
     bool? obscure,
     LoginStatus? status,
     String? emailError,
-    String? passwordError,
     String? formError,
   }) => LoginState(
     email: email ?? this.email,
@@ -37,7 +35,6 @@ final class LoginState extends Equatable {
     obscure: obscure ?? this.obscure,
     status: status ?? this.status,
     emailError: emailError,
-    passwordError: passwordError,
     formError: formError,
   );
 
@@ -48,7 +45,6 @@ final class LoginState extends Equatable {
     obscure,
     status,
     emailError,
-    passwordError,
     formError,
   ];
 }

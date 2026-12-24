@@ -30,7 +30,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   LoginState _keepErrors({bool? obscure}) => state.copyWith(
     obscure: obscure,
     emailError: state.emailError,
-    passwordError: state.passwordError,
     formError: state.formError,
   );
 
@@ -42,16 +41,9 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
 
     final email = state.email.trim();
     final emailError = AuthValidators.email(email);
-    final passwordError = AuthValidators.password(state.password);
 
-    if (emailError != null || passwordError != null) {
-      emit(
-        state.copyWith(
-          status: LoginStatus.failure,
-          emailError: emailError,
-          passwordError: passwordError,
-        ),
-      );
+    if (emailError != null) {
+      emit(state.copyWith(status: LoginStatus.failure, emailError: emailError));
       return;
     }
 

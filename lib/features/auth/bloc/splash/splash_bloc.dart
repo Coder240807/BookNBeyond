@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:travel_app/app/app_routes.dart';
-
-import 'package:travel_app/core/utils/token_claims.dart';
+import 'package:travel_app/core/utils/after_auth.dart';
 import 'package:travel_app/features/auth/data/auth_repository.dart';
 
 class SplashCubit extends Cubit<String?> {
@@ -16,9 +15,7 @@ class SplashCubit extends Cubit<String?> {
 
     try {
       if (await _repo.restoreSession()) {
-        route = AppRoutes.afterAuth(
-          onboardingComplete: await TokenClaims.onboardingComplete(),
-        );
+        route = await resolveAfterAuthRoute();
       }
     } catch (_) {}
 

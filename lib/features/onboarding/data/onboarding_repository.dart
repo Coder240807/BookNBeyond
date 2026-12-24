@@ -1,3 +1,4 @@
+import 'package:travel_app/core/storage/session_storage.dart';
 import 'package:travel_app/core/storage/token_storage.dart';
 import 'package:travel_app/features/auth/data/auth_model.dart';
 
@@ -17,6 +18,7 @@ class OnboardingRepository {
   Future<AuthUser> _save(Future<AuthSession> request) async {
     final session = await request;
     await TokenStorage.save(session.tokens);
+    await SessionStorage.saveUser(session.user);
     return session.user;
   }
 }

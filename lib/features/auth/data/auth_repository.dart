@@ -1,6 +1,7 @@
 import 'package:travel_app/core/network/api_exception.dart.dart';
 import 'package:travel_app/features/auth/data/auth_model.dart';
 
+import '../../../core/storage/session_storage.dart';
 import '../../../core/storage/token_storage.dart';
 import 'auth_api.dart';
 import 'google_oauth.dart';
@@ -19,12 +20,14 @@ class AuthRepository {
   }) async {
     final session = await _api.login(identifier, password);
     await TokenStorage.save(session.tokens);
+    await SessionStorage.saveUser(session.user);
     return session;
   }
 
   Future<bool> verifyOtp({required String email, required String otp}) async {
     final res = await _api.verifyOtp(email, otp);
     await TokenStorage.save(res.tokens);
+    await SessionStorage.saveUser(res.user);
     return res.user.onboardingComplete;
   }
 
@@ -33,6 +36,7 @@ class AuthRepository {
     if (idToken == null) return null;
     final res = await _api.google(idToken);
     await TokenStorage.save(res.tokens);
+    await SessionStorage.saveUser(res.user);
     return res.user.onboardingComplete;
   }
 
@@ -55,6 +59,7 @@ class AuthRepository {
   }) async {
     final res = await _api.resetPassword(resetToken, newPassword);
     await TokenStorage.save(res.tokens);
+    await SessionStorage.saveUser(res.user);
     return res.user.onboardingComplete;
   }
 
@@ -66,6 +71,7 @@ class AuthRepository {
     } on ApiException catch (e) {
       if (e.statusCode == 400 || e.statusCode == 401 || e.statusCode == 403) {
         await TokenStorage.clear();
+        await SessionStorage.clear();
         return false;
       }
       rethrow;
@@ -84,6 +90,7 @@ class AuthRepository {
     } catch (_) {
     } finally {
       await TokenStorage.clear();
+      await SessionStorage.clear();
     }
   }
 }

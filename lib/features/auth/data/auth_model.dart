@@ -46,12 +46,14 @@ class AuthUser {
     required this.onboardingComplete,
     required this.roles,
     this.lastActiveRole,
+    required this.vendorServices,
   });
 
   final String id, email;
   final bool isVerified, onboardingComplete;
   final List<String> roles;
   final String? lastActiveRole;
+  final List<String> vendorServices;
 
   factory AuthUser.fromJson(Map<String, dynamic> json) => AuthUser(
     id: json['id'] as String,
@@ -60,6 +62,9 @@ class AuthUser {
     onboardingComplete: json['onboardingComplete'] as bool? ?? false,
     roles: List<String>.from(json['roles'] as List? ?? const []),
     lastActiveRole: json['lastActiveRole'] as String?,
+    vendorServices: List<String>.from(
+      json['vendorServices'] as List? ?? const [],
+    ),
   );
 }
 

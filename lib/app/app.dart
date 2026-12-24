@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:travel_app/app/app_routes.dart';
-
 import 'package:travel_app/core/theme/app_theme.dart';
 import 'package:travel_app/features/auth/view/home_page.dart';
 import 'package:travel_app/features/auth/view/login_page.dart';
@@ -32,10 +31,11 @@ class App extends StatelessWidget {
       AppRoutes.vendorTransportation: (_) => const TransportationPage(),
       AppRoutes.vendorAccommodation: (_) => const AccommodationPage(),
       AppRoutes.vendorAgency: (_) => const AgencyPage(),
-      AppRoutes.onboardingCompleted: (context) => OnboardingCompletedPage(
-        onDone: () =>
-            Navigator.of(context)
-                .pushNamedAndRemoveUntil(AppRoutes.home, (route) => false),
+      AppRoutes.onboardingCompleted: (_) => OnboardingCompletedPage(
+        onDone: () => navigatorKey.currentState?.pushNamedAndRemoveUntil(
+          AppRoutes.home,
+          (route) => false,
+        ),
       ),
       AppRoutes.home: (_) => const HomePage(),
     },
