@@ -7,7 +7,7 @@ import 'package:travel_app/core/theme/app_text.dart';
 
 class AuthTextField extends StatefulWidget {
   final String label;
-  final String? hint; // no longer shown: the label is the only hint
+  final String? hint;
   final TextEditingController? controller;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
@@ -17,9 +17,9 @@ class AuthTextField extends StatefulWidget {
   final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
-  final bool showError; // false: no message and no reserved line
-  final bool isRequired; // adds a red asterisk to the label
-  final double bottomGap; // reserved space below, used by the error message
+  final bool showError;
+  final bool isRequired;
+  final double bottomGap;
   final Duration animationDuration;
 
   const AuthTextField({
@@ -54,7 +54,6 @@ class _AuthTextFieldState extends State<AuthTextField> {
   TextEditingController get _effectiveController =>
       widget.controller ?? _internalController!;
 
-  /// The label stays centred until the field is used.
   bool get _isFloating => _hasFocus || _hasText;
 
   @override

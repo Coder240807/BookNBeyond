@@ -19,4 +19,6 @@ abstract final class AppColors {
   static const requiredStar = Color(0xFFD31E18);
 
   static const brandAccent = Color(0xFFFF3300);
+
+  static const searchBarShadow = Color(0x14000000);
 }

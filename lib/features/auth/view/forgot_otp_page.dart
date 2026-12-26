@@ -65,13 +65,10 @@ class _ForgotOtpView extends StatelessWidget {
       child: Scaffold(
         body: Stack(
           children: [
-            // Centred on the full screen, not just below the header.
             Center(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
                   horizontal: AppDimens.pagePadding,
-                  // Same top and bottom padding keeps the true centre, and stops
-                  // tall content from running under the back button.
                   vertical:
                       MediaQuery.viewPaddingOf(context).top +
                       AppDimens.backButtonSize +
@@ -80,7 +77,6 @@ class _ForgotOtpView extends StatelessWidget {
                 child: const _Content(),
               ),
             ),
-            // Pinned below the status bar.
             const SafeArea(
               child: Padding(
                 padding: EdgeInsets.only(

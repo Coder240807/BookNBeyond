@@ -61,7 +61,7 @@ abstract final class AppDimens {
 
   static const setupFieldGap = 18.0;
 
-  static const vendorBackGap = 52.0; // measured from your screenshot
+  static const vendorBackGap = 52.0;
   static const vendorHeaderGap = 13.0;
   static const vendorSectionGap = 40.0;
   static const vendorButtonGap = 8.0;
@@ -70,4 +70,13 @@ abstract final class AppDimens {
   static const vendorArrowLeft = 3.5;
   static const vendorArrowTop = 4.0;
   static const vendorArrowIconSize = 20.0;
+
+  static const searchBarHeight = 48.0;
+  static const searchBarMaxWidth = 345.0;
+  static const searchBarRadius = 76.0;
+  static const searchBarPadding = 12.0;
+  static const searchBarGap = 25.0;
+  static const searchBarIconSize = 24.0;
+  static const searchBarShadowOffsetY = 4.0;
+  static const searchBarShadowBlur = 30.0;
 }

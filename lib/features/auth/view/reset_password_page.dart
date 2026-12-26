@@ -10,7 +10,6 @@ import 'package:travel_app/core/widgets/back_button.dart';
 import 'package:travel_app/features/auth/bloc/reset_password/reset_password_bloc.dart';
 import 'package:travel_app/features/auth/data/auth_repository.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
-import 'package:travel_app/features/auth/view/home_page.dart';
 
 import 'widgets/auth_text_field.dart';
 

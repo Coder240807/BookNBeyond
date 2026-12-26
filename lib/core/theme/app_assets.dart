@@ -6,4 +6,5 @@ abstract final class AppAssets {
   static const notFulfilled = 'assets/icons/not_fulfill.svg';
   static const google = 'assets/icons/google.png';
   static const arrowUpRight = 'assets/icons/arrow-up-right.svg';
+  static const search = 'assets/icons/search.svg';
 }
