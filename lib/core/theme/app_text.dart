@@ -89,4 +89,11 @@ abstract final class AppTextStyles {
     height: 19 / 16,
     color: AppColors.textSecondary,
   );
+
+  static TextStyle get searchHint => GoogleFonts.inter(
+    fontSize: 16,
+    height: 1,
+    fontWeight: FontWeight.w400,
+    color: AppColors.onPrimary,
+  );
 }

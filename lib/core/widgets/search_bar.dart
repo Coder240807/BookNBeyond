@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:travel_app/core/theme/app_assets.dart';
 import 'package:travel_app/core/theme/app_colors.dart';
 import 'package:travel_app/core/theme/app_dimension.dart';
+import 'package:travel_app/core/theme/app_text.dart';
 
 class SearchBar extends StatelessWidget {
   final TextEditingController? controller;
@@ -38,8 +39,11 @@ class SearchBar extends StatelessWidget {
         ),
         child: TextField(
           controller: controller,
+          onChanged: onChanged,
+          style: AppTextStyles.input,
           decoration: InputDecoration(
             hintText: hintText,
+            hintStyle: AppTextStyles.searchHint,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppDimens.searchBarRadius),
               borderSide: BorderSide.none,
