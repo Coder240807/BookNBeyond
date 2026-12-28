@@ -3,12 +3,10 @@ abstract final class AppDimens {
   static const minVerticalPadding = 24.0;
   static const sectionGap = 40.0;
 
-  // Header
   static const logoSize = 66.0;
   static const logoGap = 24.0;
   static const titleGap = 4.0;
 
-  // Text fields
   static const fieldHeight = 60.0;
   static const fieldPadding = 14.0;
   static const fieldVerticalPadding = 12.0;
@@ -18,7 +16,6 @@ abstract final class AppDimens {
   static const errorGap = 8.0;
   static const errorBorderWidth = 1.0;
 
-  // Form and buttons
   static const fieldGap = 20.0;
   static const rowHeight = 20.0;
   static const checkboxSize = 16.0;
@@ -42,7 +39,6 @@ abstract final class AppDimens {
   static const checklistBottomGap = 6.0;
   static const signUpFooterHeight = 18.0;
 
-  // OTP
   static const headerHeight = 57.0;
   static const otpLength = 6;
   static const otpBoxSize = 50.0;
@@ -79,4 +75,30 @@ abstract final class AppDimens {
   static const searchBarIconSize = 24.0;
   static const searchBarShadowOffsetY = 4.0;
   static const searchBarShadowBlur = 30.0;
+
+  static const navBarWidth = 242.0;
+  static const navBarHeight = 58.0;
+  static const navBarRadius = 90.0;
+  static const navBarPaddingHorizontal = 4.0;
+  static const navBarPaddingVertical = 3.0;
+  static const navBarGap = 14.0;
+  static const navBarShadowOffsetY = 4.0;
+  static const navBarShadowBlur = 30.0;
+
+  static const navPillWidth = 96.0;
+  static const navPillHeight = 50.0;
+  static const navPillRadius = 48.0;
+  static const navPillPaddingHorizontal = 7.0;
+  static const navPillPaddingVertical = 6.0;
+  static const navPillGap = 2.0;
+
+  static const navHomeIconWidth = 14.0;
+  static const navHomeIconHeight = 14.0;
+  static const navPeopleIconWidth = 20.0;
+  static const navPeopleIconHeight = 14.0;
+  static const navLocationIconWidth = 11.0;
+  static const navLocationIconHeight = 14.0;
+  static const navDocumentIconWidth = 11.0;
+  static const navDocumentIconHeight = 14.0;
+  static const navLabelSpacing = 2.0;
 }

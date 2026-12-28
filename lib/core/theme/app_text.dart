@@ -96,4 +96,12 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w400,
     color: AppColors.onPrimary,
   );
+
+  static TextStyle get navLabel => GoogleFonts.inter(
+    fontSize: 10,
+    height: 1,
+    fontWeight: FontWeight.w400,
+    fontStyle: FontStyle.normal,
+    letterSpacing: 0,
+  );
 }
