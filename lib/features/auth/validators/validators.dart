@@ -1,5 +1,3 @@
-import 'package:flutter/widgets.dart';
-
 class AuthValidators {
   AuthValidators._();
 

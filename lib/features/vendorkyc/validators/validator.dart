@@ -1,0 +1,3 @@
+class KYCvalidator {
+  KYCvalidator._();
+}

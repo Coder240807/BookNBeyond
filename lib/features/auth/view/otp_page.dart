@@ -11,7 +11,6 @@ import 'package:travel_app/features/auth/bloc/otp/otp_bloc.dart';
 import 'package:travel_app/features/auth/bloc/otp/otp_event.dart';
 import 'package:travel_app/features/auth/bloc/otp/otp_state.dart';
 import 'package:travel_app/features/auth/data/auth_repository.dart';
-import 'package:travel_app/features/auth/view/home_page.dart';
 
 import 'widgets/otp_input.dart';
 
