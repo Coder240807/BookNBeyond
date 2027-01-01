@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
-import 'package:travel_app/core/network/api_exception.dart.dart';
+import 'package:travel_app/core/network/api_exception.dart';
 
 class GoogleOAuth {
   Future<String?> authorize() async {

@@ -2,8 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:travel_app/core/network/api_exception.dart.dart';
-
+import 'package:travel_app/core/network/api_exception.dart';
 import 'package:travel_app/core/storage/token_storage.dart';
 import 'package:travel_app/features/auth/data/auth_endpoints.dart';
 import 'package:travel_app/features/auth/data/auth_model.dart';

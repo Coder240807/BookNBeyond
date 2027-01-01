@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:travel_app/core/network/api_exception.dart.dart';
+import 'package:travel_app/core/network/api_exception.dart';
 import 'package:travel_app/features/auth/validators/validators.dart';
 
 import '../../data/auth_repository.dart';

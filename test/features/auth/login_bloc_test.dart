@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:travel_app/core/network/api_exception.dart.dart';
+import 'package:travel_app/core/network/api_exception.dart';
 import 'package:travel_app/features/auth/bloc/login/login_bloc.dart';
 
 import '../../helpers/fake_login_repo.dart';

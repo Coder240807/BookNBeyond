@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:travel_app/core/network/api_exception.dart.dart';
+import 'package:travel_app/core/network/api_exception.dart';
 
 abstract class BaseRepository {
   Future<T> execute<T>(Future<T> Function() request) async {

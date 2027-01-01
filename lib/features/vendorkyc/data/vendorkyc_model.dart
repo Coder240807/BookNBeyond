@@ -1,14 +1,18 @@
+import 'package:dio/dio.dart';
+
 class VendorApplicationRequest {
   const VendorApplicationRequest({
     required this.documentPath,
     required this.gstIN,
     required this.addressLine,
     required this.city,
+    this.documentFileName,
     this.postalCode,
     this.idempotencyKey,
   });
 
   final String documentPath;
+  final String? documentFileName;
   final String gstIN;
   final String addressLine;
   final String city;
@@ -23,6 +27,16 @@ class VendorApplicationRequest {
     if (idempotencyKey != null && idempotencyKey!.isNotEmpty)
       'idempotencyKey': idempotencyKey,
   };
+
+  Future<FormData> toFormData() async {
+    final fields = toJson();
+    final document = await MultipartFile.fromFile(
+      documentPath,
+      filename: documentFileName,
+    );
+
+    return FormData.fromMap({...fields, 'document': document});
+  }
 }
 
 class PayoutAccountRequest {
@@ -155,7 +169,7 @@ class PayoutStatus {
 
   final bool kycVerified;
   final String? payoutStatus;
-  final PayoutAccountRequest? payoutAccount;
+  final PayoutAccount? payoutAccount;
 
   factory PayoutStatus.fromJson(Map<String, dynamic> json) {
     final rawAccount = json['payoutAccount'];
@@ -164,7 +178,7 @@ class PayoutStatus {
       kycVerified: json['kycVerified'] as bool? ?? false,
       payoutStatus: (json['payoutStatus'] as String?)?.toUpperCase(),
       payoutAccount: rawAccount is Map<String, dynamic>
-          ? PayoutAccountRequest.fromJson(rawAccount)
+          ? PayoutAccount.fromJson(rawAccount)
           : null,
     );
   }

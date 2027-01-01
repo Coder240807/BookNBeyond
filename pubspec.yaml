@@ -43,6 +43,7 @@ dependencies:
   flutter_dotenv: ^6.0.2
   flutter_web_auth_2: ^6.1.0
   crypto: ^3.0.8
+  uuid: ^4.7.0
 
 dev_dependencies:
   flutter_test:

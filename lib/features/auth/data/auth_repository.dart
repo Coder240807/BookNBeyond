@@ -1,4 +1,4 @@
-import 'package:travel_app/core/network/api_exception.dart.dart';
+import 'package:travel_app/core/network/api_exception.dart';
 import 'package:travel_app/features/auth/data/auth_model.dart';
 
 import '../../../core/storage/session_storage.dart';
